@@ -1,0 +1,17 @@
+# Local adaptation of joway/hugo-theme-yinyang at 3d5900f879122280b66a320df6d44dfaef559773
+description = "Yinyang theme for Hugo."
+features = ["blog"]
+homepage = "https://github.com/joway/hugo-theme-yinyang"
+license = "MIT"
+licenselink = "https://github.com/joway/hugo-theme-yinyang/blob/master/LICENSE.md"
+min_version = "0.152.2"
+name = "Yinyang"
+tags = [
+  "blog",
+  "minimal",
+  "minimalist",
+  "responsive",
+  "simple",
+  "clean",
+  "personal",
+]

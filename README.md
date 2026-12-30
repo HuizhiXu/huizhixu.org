@@ -8,11 +8,12 @@
 
 ## 页面与外观
 
-- 首页主文与侧栏：编辑 `data/journal.yaml`，配置主文路径、标题分行、正文摘录、配图、页边引用、阅读路径和延伸阅读。主文未单独配置的语言会显示该语言的最新文章。
+- 在 `config.toml` 中维护站名和导航。首页按年份倒序列出 `mainSections` 中的技术与生活文章，只显示日期和标题。
+- 在 `data/journal.yaml` 中维护分类页顶部的归档、专题和标签链接。默认使用目标页标题，可用 `label` 指定链接文字。
 - 专题入口：编辑 `content/chs/collections/` 下各专题的 `_index.md`。支持按标题正则、标签或文章文件名汇集现有文章；学习专题可设置 `order: oldest`。
 - 写作归档：`/writing/` 汇集技术和生活文章，原有栏目地址继续可用。
-- 样式：`assets/css/tokens.css` 管理明暗配色，`editorial.css` 管理页面布局，`article-components.css` 管理正文、代码和目录。
-- 本地预览：运行 `npm start`。刊物文案在 `i18n/` 中维护，刊名 `journalTitle` 和导航在 `config.toml` 中维护。
+- 在 `themes/yinyang/assets/css/index.css` 调整站名、归档和明暗配色。在 `assets/css/article-components.css` 调整正文、代码、目录与中文行距。
+- 运行 `npm start` 在本地预览。各语言的界面文字在 `i18n/` 中维护。
 
 ## 发布流程总览
 
@@ -36,7 +37,7 @@ GitHub Issue（标题含 notion-ci）
 ```bash
 cd ~/hugoblog
 cp .env.example .env        # 填入真实 token
-npm ci                      # Tailwind/PostCSS，Hugo 主题样式构建需要
+npm ci                      # 安装仓库锁定的 Node 依赖
 uv sync --frozen            # 使用 uv.lock 中的固定版本
 # 如不用 uv：pip install --require-hashes -r scripts/requirements.txt
 ```
@@ -305,11 +306,12 @@ uv export --frozen --format requirements-txt --no-dev --no-emit-project --output
 
 - `scripts/publishing/`：环境配置、标签规范化、API 请求、图片上传、Notion 转换及正文替换恢复。
 - `scripts/*_to_*.py`：同步入口和流程编排。
-- `assets/css/`：按原有级联顺序拆分的样式及本站 PostCSS/Tailwind 配置，构建时合并、压缩并添加指纹。
-- `assets/js/search.js`：本站搜索逻辑；索引包含纯文本正文、摘要和标签，首次打开搜索时加载。
-- `layouts/`：本站实际定制的模板；完全相同的模板和翻译使用主题回退。
-- `themes/blist/`：仓库内保留的 Blist 基础主题（包元数据版本 2.1.0，未记录精确上游提交）；后续更新需检查本地覆盖，不应直接覆盖本站 assets。
-- `static/`：保持现有原图 URL；通过资源挂载供 Hugo 生成优化图。首页使用 360/720 宽度 WebP，本地正文 JPEG/PNG/WebP 使用两档适配尺寸及懒加载。远程图片只增加懒加载，不在构建时下载。
+- `themes/yinyang/` 基于 [YinYang 3d5900f](https://github.com/joway/hugo-theme-yinyang/tree/3d5900f879122280b66a320df6d44dfaef559773) 适配，保留 MIT 许可。使用仓库锁定的 Hugo 版本和系统字体。
+- `layouts/` 包含本站导航、文章、专题、多语言和搜索模板。`head.html` 合并主题和本站样式并添加指纹。
+- `assets/js/search.js` 首次打开搜索时加载索引，支持搜索标题、标签和正文。
+- `themes/blist/` 保留了原主题和许可证。搜索库 Fuse.js 与评论模板已单独保留在本站。
+
+- `static/`：保持现有原图 URL；通过资源挂载供 Hugo 生成优化图。本地正文 JPEG/PNG/WebP 使用两档适配尺寸及懒加载。远程图片只增加懒加载，不在构建时下载。
 
 ### 同步中断时如何恢复
 

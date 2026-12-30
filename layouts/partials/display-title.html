@@ -1,1 +1,2 @@
-{{- return (replaceRE "^\\d{4}[-/.]\\d{1,2}[-/.]\\d{1,2}\\s*" "" .Title) -}}
+{{- $title := strings.TrimSpace .Title -}}
+{{- return (replaceRE "^(?:[0-9]{4}[-/.][0-9]{1,2}[-/.][0-9]{1,2}|[0-9]{8})\\s+" "" $title | default $title) -}}

@@ -1,0 +1,9 @@
+{{/* YinYang's date archive. The input is a Hugo Pages collection. */}}
+<div id="posts-list">
+  {{ range .GroupByDate "2006" }}
+    <section>
+      <h2 class="site-date-catalog">{{ .Key }}</h2>
+      {{ range .Pages }}{{ partial "writing-row.html" . }}{{ end }}
+    </section>
+  {{ end }}
+</div>

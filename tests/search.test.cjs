@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const vm = require('node:vm');
 const fs = require('node:fs');
-const Fuse = require('../themes/blist/assets/js/fuse.min.js');
+const Fuse = require('../assets/js/fuse.min.js');
 const { matchesVersion } = require('../scripts/check_hugo.cjs');
 
 test('Hugo version check accepts release commit suffixes but rejects wrong versions and editions', () => {

@@ -1,7 +1,5 @@
 {{ $pages := partial "collection-pages.html" . }}
-<article class="collection-card">
-  <div class="collection-top"><span>{{ printf "%02d" .Weight }}</span><span>{{ len $pages }} {{ i18n "postsCount" }}</span></div>
-  <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-  <p>{{ .Description }}</p>
-  <span class="collection-arrow" aria-hidden="true">↗</span>
-</article>
+<a class="blog-card-wrap rounded-xl border border-gray-200 dark:border-gray-700 p-5" href="{{ .RelPermalink }}">
+  <h2 class="text-xl font-semibold">{{ .Title }}</h2>
+  <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">{{ len $pages }} {{ i18n "postsCount" }}</p>
+</a>

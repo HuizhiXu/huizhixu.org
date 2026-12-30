@@ -19,27 +19,14 @@
   {{- if .Keywords }}
   <meta name="keywords" content="{{ delimit .Keywords "," }}" />
   {{ end -}}
-  <meta name="author" content="{{ i18n "journalAuthorName" }}" />
-  
-  {{ hugo.Generator }}
+  {{ with .Params.author }}<meta name="author" content="{{ . }}" />{{ end }}
 
-  {{- $styles := resources.Get "css/styles.css" | postCSS (dict "config" "./assets/css/postcss.config.js") -}}
-  {{- if hugo.IsServer }}
-  <link rel="stylesheet" href="{{ $styles.Permalink }}" />
-  {{ else }}
-  {{- $styles := $styles| minify | fingerprint | resources.PostProcess -}}
-  <link
-    rel="stylesheet"
-    href="{{ $styles.RelPermalink }}"
-    integrity="{{ $styles.Data.Integrity }}"
-    crossorigin="anonymous"
-  />
-  {{ end -}}
+  {{ hugo.Generator }}
 
   <!-- Katex support -->
   {{ if .Params.math }}{{ partial "katex.html" . }}{{ end }}
 
-  
+
   {{ range .AlternativeOutputFormats -}}
     {{ printf `<link rel="%s" type="%s" href="%s" title="%s" />` .Rel .MediaType.Type .Permalink $.Site.Title | safeHTML }}
   {{ end -}}
@@ -52,12 +39,6 @@
   <meta name="lang" content="{{ .Site.Language }}" />
   {{ end }}
 
-  <!-- Chinese font: Noto Sans SC -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-
-  <!-- Custom overrides -->
-  {{ $custom := slice (resources.Get "css/tokens.css") (resources.Get "css/article-components.css") (resources.Get "css/editorial.css") | resources.Concat "css/custom.css" | minify | fingerprint }}
+  {{ $custom := slice (resources.Get "css/index.css") (resources.Get "css/article-components.css") (resources.Get "css/editorial.css") | resources.Concat "css/custom.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $custom.RelPermalink }}" integrity="{{ $custom.Data.Integrity }}" />
 </head>

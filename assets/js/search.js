@@ -19,12 +19,10 @@
       const li = document.createElement('li');
       const link = document.createElement('a');
       link.href = item.permalink;
-      link.className = 'search-result-link block mb-2 px-4 py-2 rounded border-b border-gray-200 dark:border-gray-600 focus:bg-gray-100 dark:focus:bg-gray-700';
-      const title = document.createElement('div');
-      title.className = 'text-xl font-bold';
+      link.className = 'search-result-link';
+      const title = document.createElement('strong');
       title.textContent = item.title;
       const summary = document.createElement('p');
-      summary.className = 'text-sm font-light';
       summary.textContent = item.summary || '';
       link.append(title, summary);
       li.append(link);
@@ -61,9 +59,6 @@
 
   function open() {
     if (ui.classList.contains('hidden')) previousFocus = document.activeElement;
-    const mobileMenu = document.querySelector('.mobile-menu');
-    mobileMenu?.classList.add('hidden');
-    mobileMenu?.classList.remove('flex');
     ui.classList.remove('hidden');
     trigger?.setAttribute('aria-expanded', 'true');
     input.focus();
@@ -73,13 +68,7 @@
   function close() {
     ui.classList.add('hidden');
     trigger?.setAttribute('aria-expanded', 'false');
-    const menu = document.querySelector('.primary-menu');
-    const menuButton = document.querySelector('.mobile-menu-button');
-    if (menu && previousFocus && menu.contains(previousFocus) && !menu.classList.contains('is-open') && menuButton?.offsetParent) {
-      menuButton.focus();
-    } else {
-      previousFocus?.focus();
-    }
+    previousFocus?.focus();
   }
 
   trigger?.addEventListener('click', open);

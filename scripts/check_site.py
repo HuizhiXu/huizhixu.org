@@ -14,9 +14,8 @@ class Page(HTMLParser):
         super().__init__()
         self.index = None
         self.styles = []
-        self.feature_images = []
-        self.masthead = False
-        self.feature_articles = 0
+        self.years = []
+        self.entries = []
         self.scripts = []
 
     def handle_starttag(self, tag, attrs):
@@ -25,13 +24,10 @@ class Page(HTMLParser):
             self.index = attrs['data-index-url']
         if tag == 'link' and attrs.get('rel') == 'stylesheet':
             self.styles.append(attrs['href'])
-        classes = attrs.get('class', '').split()
-        if 'journal-masthead' in classes:
-            self.masthead = True
-        if tag == 'article' and 'journal-feature' in classes:
-            self.feature_articles += 1
-        if tag == 'img' and 'journal-feature-image' in classes:
-            self.feature_images.append(attrs)
+        if tag == 'time' and attrs.get('class') == 'posts-date':
+            self.years.append(attrs['datetime'][:4])
+        if tag == 'a' and attrs.get('class') == 'posts-title':
+            self.entries.append(attrs['href'])
         if tag == 'script' and 'search-bundle' in attrs.get('src', ''):
             self.scripts.append(attrs['src'])
 
@@ -68,19 +64,18 @@ def check(root):
             assert (path / 'index.html').exists() or path.is_file(), path
         assert any('/custom.' in url for url in page.styles), 'Custom CSS needs a fingerprint'
         assert page.scripts, 'Missing search bundle'
-        assert page.masthead, f'Missing journal masthead: {language}'
-        assert page.feature_articles == 1, f'Expected one lead article: {language}'
-        for attrs in page.feature_images:
-            assert 'width' in attrs and 'height' in attrs, 'Feature image needs dimensions'
-            assert attrs.get('alt'), 'Feature image needs alt text'
-            image = local(attrs['src'])
-            assert image.exists() and image.stat().st_size < 200_000, image
-        print(f'{language or "chs"}: search {len(data)} pages, {len(page.feature_images)} optimized feature images; OK')
+        expected = {
+            local(item['permalink']) for item in data
+            if urlparse(item['permalink']).path.startswith((base_url + 'know_how/', base_url + 'life/'))
+        }
+        assert len(page.entries) == len(expected) == len(page.years), 'Missing or repeated archive entries'
+        assert {local(url) for url in page.entries} == expected, 'Unexpected homepage links'
+        assert page.years == sorted(page.years, reverse=True), 'Homepage years out of order'
+        print(f'{language or "chs"}: search {len(data)} pages, archive {len(page.entries)} posts; OK')
     for path in root.rglob('*.html'):
         page = Page()
         page.feed(path.read_text())
         if page.index:
-            assert page.masthead, f'Missing journal masthead: {path}'
             url = urljoin('/' + str(path.relative_to(root)), page.index)
             target = root / unquote(urlparse(url).path.lstrip('/'))
             assert target.is_file(), (path, page.index)

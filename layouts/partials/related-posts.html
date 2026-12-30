@@ -9,11 +9,11 @@
 {{ end }}
 
 {{ if gt (len $related) 0 }}
-  <section class="prose lg:prose-lg mx-auto my-8 dark:prose-dark px-4">
+  <section class="related-content">
     <h2>{{ i18n "relatedPosts" }}</h2>
     <ul>
       {{ range first 3 $related }}
-        <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+        <li><a href="{{ .RelPermalink }}">{{ partial "display-title.html" . }}</a></li>
       {{ end }}
     </ul>
   </section>

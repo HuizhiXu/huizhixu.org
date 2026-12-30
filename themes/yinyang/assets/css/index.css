@@ -1,0 +1,139 @@
+/* YinYang · joway/hugo-theme-yinyang (MIT). See LICENSE.md. */
+:root {
+  --bg-color: #fffaf6;
+  --text-color: #392e2b;
+  --link-color: var(--text-color);
+  --accent: #aa3e2b;
+  --border-color: #be674e;
+  --secondary-text: #856c62;
+  --code-bg: #f7ede7;
+  --blockquote-color: #68534b;
+  --blockquote-border: #e3cfc4;
+  --title-font: "Songti SC", "STSong", "Noto Serif CJK SC", SimSun, serif;
+  color-scheme: light;
+}
+
+.dark {
+  --bg-color: #1a1a1a;
+  --text-color: #e0e0e0;
+  --accent: #f69a80;
+  --border-color: #be674e;
+  --secondary-text: #aaaaaa;
+  --code-bg: #2d2d2d;
+  --blockquote-color: #a0a0a0;
+  --blockquote-border: #404040;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  max-width: 932px;
+  margin: 0 auto;
+  padding: 0 20px;
+  -webkit-font-smoothing: antialiased;
+  font-family: Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif;
+  line-height: 1.65;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  overflow-wrap: anywhere;
+  line-break: strict;
+}
+
+a {
+  color: var(--link-color);
+  text-decoration: none;
+  text-underline-offset: .2em;
+  text-decoration-thickness: 1px;
+}
+
+a:hover { text-decoration: underline; }
+button, input { font: inherit; color: inherit; }
+button { background: none; padding: 0; border: 0; }
+summary, button { cursor: pointer; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+h1, h2, h3, h4 { line-height: 1.45; text-wrap: pretty; }
+h1 { font-size: clamp(1.55rem, 4vw, 2rem); }
+h2 { font-size: 1.4rem; }
+
+.site-header, .header-items, .header-items nav, .header-tools, .site-footer, .post-desc {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.site-header { justify-content: space-between; gap: 1rem; margin: 3.25rem 0 2.25rem; }
+.header-title { font: bold 1.92rem/1.4 var(--title-font); margin: 0; }
+.header-title a { text-decoration: none; letter-spacing: .03em; }
+.header-title a, .header-items nav a[aria-current], .posts-title:hover, .post-author { color: var(--accent); }
+.header-items { gap: 1rem; justify-content: space-between; }
+.header-items nav { gap: 0 1.18rem; }
+.header-items nav a { padding-block: .4em; }
+.header-tools { gap: 8px; }
+.header-tools button, .language-switcher {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 36px;
+}
+.theme-toggle { font: 1.35rem/1 Arial, sans-serif; }
+
+#posts-list section {
+  display: grid;
+  grid-template-columns: 7.75rem minmax(0, 1fr);
+  align-items: baseline;
+  border-top: 1px solid var(--blockquote-border);
+  padding: 1.5rem 0 2rem;
+}
+.site-date-catalog {
+  grid-column: 1;
+  grid-row: 1;
+  color: var(--accent);
+  font: 1.78rem Georgia, serif;
+  margin: 0;
+}
+.posts-line {
+  display: grid;
+  grid-column: 2;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  align-items: baseline;
+  font-size: 1.125rem;
+  line-height: 1.7;
+  margin: .55em 0;
+}
+.posts-date { font: .96rem Georgia, serif; white-space: nowrap; }
+.posts-date, small { color: var(--secondary-text); font-variant-numeric: tabular-nums; }
+.posts-title { justify-self: start; max-width: 100%; }
+.post { max-width: 42rem; margin: 0 auto; border-top: 1px solid var(--blockquote-border); }
+.post-header { margin: 1.65rem 0 2.25rem; }
+.post-title { font: bold 2rem/1.55 var(--title-font); margin: 0 0 1.2rem; }
+.post-desc { justify-content: space-between; margin-bottom: 1.5rem; gap: 8px; }
+.post-date { color: var(--secondary-text); font-style: italic; }
+.post-author { font-weight: 600; }
+.post-content { margin-bottom: 2.5rem; }
+.site-footer {
+  margin: 3.5rem 0 1.5rem;
+  padding-block: 1rem;
+  border-top: 1px solid var(--blockquote-border);
+  gap: 1.25rem;
+  font-size: .9rem;
+}
+.site-footer a { color: var(--secondary-text); }
+.back-to-top { margin-left: auto; font-size: 1.2rem; padding-inline: .5rem; }
+
+@media (max-width: 700px) {
+  .site-header { display: block; margin: 2rem 0 1.4rem; }
+  .header-title { font-size: 1.6rem; }
+  .header-items { margin-top: .85rem; gap: .5rem; }
+  #posts-list section { display: block; padding: 1.25rem 0 .7rem; }
+  .site-date-catalog { margin-bottom: 1rem; font-size: 1.5rem; }
+  .posts-line { grid-template-columns: 4.3rem minmax(0, 1fr); margin: 1rem 0; }
+  .posts-date { font-size: .875rem; }
+  .post-title { font-size: 1.55rem; }
+}
+
+@media (max-width: 600px) {
+  .posts-line { font-size: 1.025rem; }
+  .header-items nav { gap: 0 clamp(10px, 4vw, 18px); font-size: .97rem; }
+  .header-tools { gap: 2px; }
+  .post-header { margin-bottom: 1.65rem; }
+}

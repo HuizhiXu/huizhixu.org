@@ -1,0 +1,11 @@
+<header class="post-header">
+  <h1 class="post-title">{{ partial "display-title.html" . }}</h1>
+  {{ if and (in .Site.Params.mainSections .Section) (not (or .Site.Params.hideMeta .Params.hideMeta)) }}
+    <div class="post-desc">
+      <time class="post-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02 Jan 2006" }}</time>
+      {{ with $about := .Site.GetPage "/page/about" }}
+        {{ with $.Site.Params.authorName }}<a class="post-author" href="{{ $about.RelPermalink }}">@{{ . }}</a>{{ end }}
+      {{ end }}
+    </div>
+  {{ end }}
+</header>

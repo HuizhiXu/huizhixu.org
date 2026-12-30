@@ -1,20 +1,40 @@
 <header class="site-header">
-  <div class="journal-preline"><span>A PERSONAL JOURNAL</span><div class="journal-preline-tools"><span>{{ i18n "journalSince" }}</span>
-    {{ if hugo.IsMultilingual }}<details class="language-menu"><summary>{{ index (dict "chs" "中文" "en" "EN" "de" "DE") .Lang }}</summary><div class="language-options">{{ range site.Sites }}{{ if ne .Language.Lang $.Lang }}<a href="{{ .Home.RelPermalink }}" lang="{{ .Language.Lang }}">{{ .Language.LanguageName }}</a>{{ end }}{{ end }}</div></details>{{ end }}
-  </div></div>
-  <div class="journal-masthead">
-    <a class="journal-brand" href="{{ .Site.Home.RelPermalink }}"><span class="journal-seal" aria-hidden="true">S</span><span class="journal-wordmark">{{ if .IsHome }}<h1 class="journal-name">{{ .Site.Params.journalTitle }}</h1>{{ else }}<span class="journal-name">{{ .Site.Params.journalTitle }}</span>{{ end }}</span></a>
-  </div>
-  <nav class="journal-nav" aria-label="{{ i18n "gardenNavigation" }}">
-    <button type="button" class="mobile-menu-button" aria-label="{{ i18n "toggleNavigation" }}" aria-controls="primary-menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><span>{{ i18n "toggleNavigation" }}</span></button>
-    <div id="primary-menu" class="primary-menu"><ul class="site-nav-links">
-      <li><a href="{{ .Site.Home.RelPermalink }}"{{ if .IsHome }} aria-current="page"{{ end }}>{{ i18n "journalHome" }}</a></li>
-      {{ range .Site.Menus.main }}{{ if ne .URL "/page/about/" }}{{ $url := .URL | relLangURL }}<li><a href="{{ $url }}"{{ if hasPrefix $.RelPermalink $url }} aria-current="page"{{ end }}>{{ .Name }}</a></li>{{ end }}{{ end }}
-    </ul></div>
-    <div class="site-tools">
-      {{ with .Site.GetPage "/page/about" }}<a class="nav-about" href="{{ .RelPermalink }}">{{ i18n "journalAboutLink" }} ↗</a>{{ end }}<a href="{{ (.Site.Home.OutputFormats.Get "RSS").RelPermalink }}">RSS</a>
-      {{ if .Site.Params.enableSearch }}<button type="button" class="open-search icon-button" aria-label="{{ i18n "searchTitle" }}" aria-controls="site-search" aria-expanded="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button>{{ end }}
-      {{ if .Site.Params.darkModeToggle }}<button type="button" class="toggle-dark-mode icon-button" aria-label="{{ i18n "gardenToggleTheme" }}" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"/></svg></button>{{ end }}
+  {{ if .IsHome }}
+    <h1 class="header-title"><a href="{{ .Site.Home.RelPermalink }}">{{ .Site.Title }}</a></h1>
+  {{ else }}
+    <div class="header-title"><a href="{{ .Site.Home.RelPermalink }}">{{ .Site.Title }}</a></div>
+  {{ end }}
+  <div class="header-items">
+    <nav aria-label="{{ i18n "toggleNavigation" }}">
+      {{ range .Site.Menus.main }}
+        {{ if ne .URL "/tags/" }}
+          {{ $url := .URL | relLangURL }}
+          {{ $active := cond (eq .URL "/") $.IsHome (hasPrefix $.RelPermalink $url) }}
+          <a href="{{ $url }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a>
+        {{ end }}
+      {{ end }}
+    </nav>
+    <div class="header-tools">
+      {{ if .Site.Params.darkModeToggle }}
+        <button type="button" id="theme-toggle" class="theme-toggle toggle-dark-mode" aria-label="{{ i18n "gardenToggleTheme" }}" aria-pressed="false">◐</button>
+      {{ end }}
+      {{ if .Site.Params.enableSearch }}
+        <button type="button" class="open-search" aria-label="{{ i18n "searchTitle" }}" aria-controls="site-search" aria-expanded="false">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+        </button>
+      {{ end }}
+      {{ if hugo.IsMultilingual }}
+        <details class="language-menu">
+          <summary class="language-switcher" aria-label="{{ i18n "languageSwitcherLabel" }}">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>
+          </summary>
+          <div class="language-dropdown">
+            {{ range site.Sites }}{{ if ne .Language.Lang $.Lang }}
+              <a href="{{ .Home.RelPermalink }}" lang="{{ .Language.Lang }}">{{ .Language.LanguageName }}</a>
+            {{ end }}{{ end }}
+          </div>
+        </details>
+      {{ end }}
     </div>
-  </nav>
+  </div>
 </header>

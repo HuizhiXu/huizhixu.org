@@ -1,6 +1,5 @@
 ---
 title: 在德国的日子
-description: 柏林的雪、博物馆和电影，还有生活在异乡时那些具体的小事。
 weight: 4
 topic_paths:
   - 20130813柏林墙的修建
